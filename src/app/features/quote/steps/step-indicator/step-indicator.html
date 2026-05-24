@@ -1,0 +1,20 @@
+<div class="stepper">
+  @for (step of steps; track step.label; let i = $index) {
+    <div class="stepper__step"
+         [class.stepper__step--active]="isActive(i)"
+         [class.stepper__step--done]="isDone(i)">
+      <div class="stepper__circle">
+        @if (isDone(i)) {
+          <span class="material-icons stepper__check">check</span>
+        } @else {
+          <span class="material-icons stepper__icon">{{ step.icon }}</span>
+        }
+      </div>
+      <span class="stepper__label">{{ step.label }}</span>
+    </div>
+    @if (i < steps.length - 1) {
+      <div class="stepper__connector"
+           [class.stepper__connector--done]="isDone(i + 1)"></div>
+    }
+  }
+</div>

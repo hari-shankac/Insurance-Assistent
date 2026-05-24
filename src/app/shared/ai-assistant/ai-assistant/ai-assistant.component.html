@@ -1,0 +1,75 @@
+<div class="assistant">
+  <!-- Header -->
+  <div class="assistant__header">
+    <div class="assistant__header-icon">
+      <span class="material-icons">smart_toy</span>
+    </div>
+    <div class="assistant__header-text">
+      <h3 class="assistant__title">Insurance Assistant</h3>
+      <span class="assistant__subtitle">Here to help</span>
+    </div>
+  </div>
+
+  <!-- Context Bar -->
+  <div class="assistant__context">
+    <span class="material-icons assistant__context-icon">info</span>
+    <span>Step {{ currentStep }} — {{ currentStep === 1 ? 'Vehicle details' : currentStep === 2 ? 'Driver details' : currentStep === 3 ? 'Coverage plan' : 'Quote summary' }}</span>
+  </div>
+
+  <!-- Message List -->
+  <div class="assistant__messages" #msgList>
+    @for (msg of messages; track msg.timestamp) {
+      <div class="message"
+           [class.message--assistant]="msg.role === 'assistant'"
+           [class.message--user]="msg.role === 'user'"
+           [class.message--alert]="msg.role === 'alert'">
+        @if (msg.role === 'assistant') {
+          <span class="material-icons message__avatar">smart_toy</span>
+        }
+        @if (msg.role === 'alert') {
+          <span class="material-icons message__avatar message__avatar--alert">warning</span>
+        }
+        <div class="message__bubble">{{ msg.text }}</div>
+      </div>
+    }
+
+    <!-- Typing Indicator -->
+    @if (isLoading) {
+      <div class="message message--assistant">
+        <span class="material-icons message__avatar">smart_toy</span>
+        <div class="message__bubble message__typing">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Quick Prompts -->
+  @if (currentQuickPrompts.length > 0) {
+    <div class="assistant__prompts">
+      @for (prompt of currentQuickPrompts; track prompt) {
+        <button class="prompt-chip" (click)="sendMessage(prompt)">
+          {{ prompt }}
+        </button>
+      }
+    </div>
+  }
+
+  <!-- Input Row -->
+  <div class="assistant__input">
+    <input
+      type="text"
+      class="assistant__input-field"
+      placeholder="Ask me anything..."
+      [(ngModel)]="userInput"
+      (keydown.enter)="sendMessage()"
+      [disabled]="isLoading"
+      id="assistant-input"
+    />
+    <button class="assistant__send" (click)="sendMessage()" [disabled]="isLoading || !userInput.trim()">
+      <span class="material-icons">send</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,90 @@
+<div class="step">
+  <div class="step__header">
+    <div class="step__icon">
+      <span class="material-icons">directions_car</span>
+    </div>
+    <div>
+      <h2 class="step__title">Vehicle Details</h2>
+      <p class="step__subtitle">Tell us about your car to get an accurate quote</p>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="next()" class="step__form">
+    <div class="form-grid">
+      <!-- Make -->
+      <div class="form-field"
+           [class.form-field--error]="form.get('make')!.invalid && form.get('make')!.touched"
+           [class.form-field--valid]="form.get('make')!.valid && form.get('make')!.touched">
+        <label class="form-field__label" for="make">Car Make <span class="form-field__required">*</span></label>
+        <select id="make" formControlName="make" class="form-field__input form-field__select"
+                (focus)="onFieldFocus('make')">
+          <option value="" disabled>Select a make</option>
+          @for (m of makes; track m) {
+            <option [value]="m">{{ m }}</option>
+          }
+        </select>
+        @if (form.get('make')!.invalid && form.get('make')!.touched) {
+          <span class="form-field__error">Please select a car make</span>
+        }
+      </div>
+
+      <!-- Model -->
+      <div class="form-field"
+           [class.form-field--error]="form.get('model')!.invalid && form.get('model')!.touched"
+           [class.form-field--valid]="form.get('model')!.valid && form.get('model')!.touched">
+        <label class="form-field__label" for="model">Car Model <span class="form-field__required">*</span></label>
+        <input id="model" type="text" formControlName="model" class="form-field__input"
+               placeholder="e.g. Swift, Creta, Nexon" (focus)="onFieldFocus('model')" />
+        @if (form.get('model')!.invalid && form.get('model')!.touched) {
+          <span class="form-field__error">Model name is required (min 2 characters)</span>
+        }
+      </div>
+
+      <!-- Year -->
+      <div class="form-field"
+           [class.form-field--error]="form.get('year')!.invalid && form.get('year')!.touched"
+           [class.form-field--valid]="form.get('year')!.valid && form.get('year')!.touched">
+        <label class="form-field__label" for="year">Year of Manufacture <span class="form-field__required">*</span></label>
+        <input id="year" type="text" formControlName="year" class="form-field__input"
+               placeholder="e.g. 2022" maxlength="4" (focus)="onFieldFocus('year')" />
+        @if (form.get('year')!.invalid && form.get('year')!.touched) {
+          <span class="form-field__error">Year must be between 2000 and the current year</span>
+        }
+      </div>
+
+      <!-- Registration Number -->
+      <div class="form-field"
+           [class.form-field--error]="form.get('registrationNumber')!.invalid && form.get('registrationNumber')!.touched"
+           [class.form-field--valid]="form.get('registrationNumber')!.valid && form.get('registrationNumber')!.touched">
+        <label class="form-field__label" for="registrationNumber">Registration Number <span class="form-field__required">*</span></label>
+        <input id="registrationNumber" type="text" formControlName="registrationNumber" class="form-field__input"
+               placeholder="e.g. PB10AB1234" style="text-transform: uppercase;" (focus)="onFieldFocus('registrationNumber')" />
+        @if (form.get('registrationNumber')!.invalid && form.get('registrationNumber')!.touched) {
+          <span class="form-field__error">Format: PB10AB1234 (2 letters, 2 digits, 1-2 letters, 4 digits)</span>
+        }
+      </div>
+
+      <!-- Market Value -->
+      <div class="form-field form-field--full"
+           [class.form-field--error]="form.get('marketValue')!.invalid && form.get('marketValue')!.touched"
+           [class.form-field--valid]="form.get('marketValue')!.valid && form.get('marketValue')!.touched">
+        <label class="form-field__label" for="marketValue">Estimated Market Value (₹) <span class="form-field__required">*</span></label>
+        <div class="form-field__currency-wrap">
+          <span class="form-field__currency-symbol">₹</span>
+          <input id="marketValue" type="number" formControlName="marketValue" class="form-field__input form-field__input--currency"
+                 placeholder="e.g. 800000" (focus)="onFieldFocus('marketValue')" />
+        </div>
+        @if (form.get('marketValue')!.invalid && form.get('marketValue')!.touched) {
+          <span class="form-field__error">Value must be between ₹50,000 and ₹1,00,00,000</span>
+        }
+      </div>
+    </div>
+
+    <div class="step__actions">
+      <button type="submit" class="btn btn--primary">
+        Next: Driver Details
+        <span class="material-icons btn__icon">arrow_forward</span>
+      </button>
+    </div>
+  </form>
+</div>

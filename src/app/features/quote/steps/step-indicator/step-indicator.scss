@@ -1,0 +1,123 @@
+$primary: #185FA5;
+$primary-light: #E8F1FA;
+$success: #0F6E56;
+$success-light: #E6F7F2;
+$text: #1A2332;
+$text-secondary: #5F6B7A;
+$border: #D1D9E0;
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 32px;
+  background: #FFFFFF;
+  border-bottom: 1px solid $border;
+
+  &__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F0F2F5;
+    border: 2px solid $border;
+    transition: all 0.3s ease;
+    color: $text-secondary;
+  }
+
+  &__icon {
+    font-size: 20px;
+  }
+
+  &__check {
+    font-size: 20px;
+  }
+
+  &__label {
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-secondary;
+    letter-spacing: 0.02em;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+  }
+
+  &__connector {
+    flex: 1;
+    height: 2px;
+    background: $border;
+    margin: 0 8px;
+    margin-bottom: 28px;
+    min-width: 40px;
+    max-width: 80px;
+    transition: background 0.3s ease;
+
+    &--done {
+      background: $success;
+    }
+  }
+
+  // Active step
+  &__step--active {
+    .stepper__circle {
+      background: $primary-light;
+      border-color: $primary;
+      color: $primary;
+      box-shadow: 0 0 0 4px rgba($primary, 0.12);
+    }
+
+    .stepper__label {
+      color: $primary;
+      font-weight: 600;
+    }
+  }
+
+  // Completed step
+  &__step--done {
+    .stepper__circle {
+      background: $success;
+      border-color: $success;
+      color: white;
+    }
+
+    .stepper__label {
+      color: $success;
+      font-weight: 600;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .stepper {
+    padding: 16px;
+
+    &__circle {
+      width: 36px;
+      height: 36px;
+    }
+
+    &__icon,
+    &__check {
+      font-size: 18px;
+    }
+
+    &__label {
+      font-size: 10px;
+    }
+
+    &__connector {
+      min-width: 20px;
+    }
+  }
+}

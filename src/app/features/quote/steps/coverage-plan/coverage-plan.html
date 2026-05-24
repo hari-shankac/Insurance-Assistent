@@ -1,0 +1,54 @@
+<div class="step">
+  <div class="step__header">
+    <div class="step__icon">
+      <span class="material-icons">shield</span>
+    </div>
+    <div>
+      <h2 class="step__title">Choose Your Coverage</h2>
+      <p class="step__subtitle">Select the protection plan that suits your needs</p>
+    </div>
+  </div>
+
+  <div class="coverage-grid">
+    @for (plan of plans; track plan.id) {
+      <div class="coverage-card"
+           [class.coverage-card--selected]="selectedPlan?.id === plan.id"
+           [class.coverage-card--recommended]="plan.id === 'comprehensive'"
+           (click)="selectCoverage(plan)"
+           [attr.id]="'plan-' + plan.id">
+        @if (plan.id === 'comprehensive') {
+          <div class="coverage-card__badge">Recommended</div>
+        }
+        <div class="coverage-card__header">
+          <span class="material-icons coverage-card__icon">
+            {{ plan.id === 'third-party' ? 'gpp_maybe' : plan.id === 'comprehensive' ? 'verified_user' : 'security' }}
+          </span>
+          <h3 class="coverage-card__name">{{ plan.name }}</h3>
+        </div>
+        <p class="coverage-card__description">{{ plan.description }}</p>
+        <div class="coverage-card__price">
+          <span class="coverage-card__amount">₹{{ plan.price.toLocaleString('en-IN') }}</span>
+          <span class="coverage-card__period">/year</span>
+        </div>
+        <div class="coverage-card__check">
+          @if (selectedPlan?.id === plan.id) {
+            <span class="material-icons">check_circle</span>
+          } @else {
+            <span class="material-icons">radio_button_unchecked</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="step__actions step__actions--split">
+    <button type="button" class="btn btn--secondary" (click)="back()">
+      <span class="material-icons btn__icon">arrow_back</span>
+      Back
+    </button>
+    <button type="button" class="btn btn--primary" (click)="next()">
+      Next: Review &amp; Submit
+      <span class="material-icons btn__icon">arrow_forward</span>
+    </button>
+  </div>
+</div>

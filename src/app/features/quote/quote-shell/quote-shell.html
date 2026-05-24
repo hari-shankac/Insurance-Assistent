@@ -1,0 +1,24 @@
+<div class="shell">
+  <!-- Main Form Area -->
+  <div class="shell__main">
+    <app-step-indicator [currentStep]="currentStep"></app-step-indicator>
+    <div class="shell__content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+  <!-- Desktop Sidebar -->
+  <aside class="shell__sidebar" [class.shell__sidebar--open]="sidebarOpen">
+    <app-ai-assistant></app-ai-assistant>
+  </aside>
+
+  <!-- Mobile Toggle FAB -->
+  <button class="shell__fab" (click)="toggleSidebar()" [class.shell__fab--active]="sidebarOpen">
+    <span class="material-icons">{{ sidebarOpen ? 'close' : 'smart_toy' }}</span>
+  </button>
+
+  <!-- Mobile Overlay -->
+  @if (sidebarOpen) {
+    <div class="shell__overlay" (click)="toggleSidebar()"></div>
+  }
+</div>

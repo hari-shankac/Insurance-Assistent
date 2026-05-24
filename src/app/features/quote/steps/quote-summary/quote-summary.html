@@ -1,0 +1,160 @@
+<div class="step">
+  @if (!submitted) {
+    <div class="step__header">
+      <div class="step__icon">
+        <span class="material-icons">fact_check</span>
+      </div>
+      <div>
+        <h2 class="step__title">Review Your Quote</h2>
+        <p class="step__subtitle">Please verify all details before submitting</p>
+      </div>
+    </div>
+
+    <!-- Vehicle Section -->
+    <div class="summary-section">
+      <div class="summary-section__header">
+        <div class="summary-section__title">
+          <span class="material-icons">directions_car</span>
+          Vehicle Details
+        </div>
+        <button class="summary-section__edit" (click)="editStep(1)">
+          <span class="material-icons">edit</span> Edit
+        </button>
+      </div>
+      @if (quote.vehicle) {
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="summary-item__label">Make</span>
+            <span class="summary-item__value">{{ quote.vehicle.make }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">Model</span>
+            <span class="summary-item__value">{{ quote.vehicle.model }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">Year</span>
+            <span class="summary-item__value">{{ quote.vehicle.year }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">Registration</span>
+            <span class="summary-item__value">{{ quote.vehicle.registrationNumber }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">Market Value</span>
+            <span class="summary-item__value">₹{{ quote.vehicle.marketValue | number }}</span>
+          </div>
+        </div>
+      } @else {
+        <p class="summary-section__empty">No vehicle details provided</p>
+      }
+    </div>
+
+    <!-- Driver Section -->
+    <div class="summary-section">
+      <div class="summary-section__header">
+        <div class="summary-section__title">
+          <span class="material-icons">person</span>
+          Driver Details
+        </div>
+        <button class="summary-section__edit" (click)="editStep(2)">
+          <span class="material-icons">edit</span> Edit
+        </button>
+      </div>
+      @if (quote.driver) {
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="summary-item__label">Full Name</span>
+            <span class="summary-item__value">{{ quote.driver.fullName }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">Age</span>
+            <span class="summary-item__value">{{ quote.driver.age }} years</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">Licence Number</span>
+            <span class="summary-item__value">{{ quote.driver.licenceNumber }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">Driving Experience</span>
+            <span class="summary-item__value">{{ quote.driver.drivingExperience }} years</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-item__label">Mobile</span>
+            <span class="summary-item__value">{{ quote.driver.mobile }}</span>
+          </div>
+        </div>
+      } @else {
+        <p class="summary-section__empty">No driver details provided</p>
+      }
+    </div>
+
+    <!-- Coverage Section -->
+    <div class="summary-section">
+      <div class="summary-section__header">
+        <div class="summary-section__title">
+          <span class="material-icons">shield</span>
+          Coverage Plan
+        </div>
+        <button class="summary-section__edit" (click)="editStep(3)">
+          <span class="material-icons">edit</span> Edit
+        </button>
+      </div>
+      @if (quote.coverage) {
+        <div class="summary-coverage">
+          <div class="summary-coverage__plan">
+            <h4>{{ quote.coverage.name }}</h4>
+            <p>{{ quote.coverage.description }}</p>
+          </div>
+        </div>
+      } @else {
+        <p class="summary-section__empty">No coverage plan selected</p>
+      }
+    </div>
+
+    <!-- Premium Total -->
+    <div class="summary-premium">
+      <div class="summary-premium__row">
+        <span class="summary-premium__label">Annual Premium</span>
+        <span class="summary-premium__amount">₹{{ quote.totalPremium | number }}</span>
+      </div>
+      <div class="summary-premium__row summary-premium__row--gst">
+        <span class="summary-premium__label">GST (18%)</span>
+        <span class="summary-premium__amount">₹{{ quote.totalPremium * 0.18 | number:'1.0-0' }}</span>
+      </div>
+      <div class="summary-premium__row summary-premium__row--total">
+        <span class="summary-premium__label">Total Payable</span>
+        <span class="summary-premium__amount">₹{{ quote.totalPremium * 1.18 | number:'1.0-0' }}</span>
+      </div>
+    </div>
+
+    <div class="step__actions step__actions--split">
+      <button type="button" class="btn btn--secondary" (click)="editStep(3)">
+        <span class="material-icons btn__icon">arrow_back</span>
+        Back
+      </button>
+      <button type="button" class="btn btn--primary btn--submit" (click)="submitQuote()" [disabled]="submitting">
+        @if (submitting) {
+          <span class="btn__spinner"></span>
+          Submitting...
+        } @else {
+          <span class="material-icons btn__icon">check_circle</span>
+          Confirm & Submit
+        }
+      </button>
+    </div>
+  } @else {
+    <!-- Success State -->
+    <div class="success">
+      <div class="success__icon">
+        <span class="material-icons">celebration</span>
+      </div>
+      <h2 class="success__title">Quote Submitted Successfully!</h2>
+      <p class="success__ref">Reference: <strong>{{ quoteReference }}</strong></p>
+      <p class="success__message">We've received your car insurance quote request. Our team will review it and get back to you within 24 hours.</p>
+      <button class="btn btn--primary" (click)="newQuote()">
+        <span class="material-icons btn__icon">add</span>
+        Start New Quote
+      </button>
+    </div>
+  }
+</div>

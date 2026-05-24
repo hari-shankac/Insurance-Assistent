@@ -1,0 +1,281 @@
+// ---------------------------------------------------------------------------
+// Coverage Plan Step – Premium Card-Selection UI
+// ---------------------------------------------------------------------------
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ── Step container ──────────────────────────────────────────────────────────
+.step {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  animation: fadeInUp 0.5s ease-out both;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--brand-primary, #1565c0), var(--brand-primary-dark, #0d47a1));
+    color: #fff;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+
+    .material-icons {
+      font-size: 28px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-primary, #1a1a2e);
+  }
+
+  &__subtitle {
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+    color: var(--text-secondary, #64748b);
+  }
+
+  // ── Actions bar ───────────────────────────────────────────────────────────
+  &__actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+
+    &--split {
+      justify-content: space-between;
+    }
+  }
+}
+
+// ── Coverage grid ───────────────────────────────────────────────────────────
+.coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ── Coverage card ───────────────────────────────────────────────────────────
+.coverage-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 2px solid var(--border-light, #e2e8f0);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              transform 0.25s ease;
+  animation: fadeInUp 0.5s ease-out both;
+
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+
+  // Hover
+  &:hover {
+    border-color: var(--brand-primary-light, #64b5f6);
+    box-shadow: 0 8px 24px rgba(21, 101, 192, 0.10);
+    transform: translateY(-4px);
+  }
+
+  // ── Selected modifier ─────────────────────────────────────────────────
+  &--selected {
+    border-color: var(--brand-primary, #1565c0);
+    background: var(--brand-primary-surface, #e8f0fe);
+    box-shadow: 0 8px 28px rgba(21, 101, 192, 0.16);
+
+    &:hover {
+      border-color: var(--brand-primary, #1565c0);
+    }
+  }
+
+  // ── Recommended modifier ──────────────────────────────────────────────
+  &--recommended {
+    transform: scale(1.03);
+    border-color: var(--brand-accent, #ff9800);
+
+    &:hover {
+      transform: scale(1.03) translateY(-4px);
+    }
+
+    &.coverage-card--selected {
+      border-color: var(--brand-primary, #1565c0);
+    }
+  }
+
+  // ── Badge ─────────────────────────────────────────────────────────────
+  &__badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 18px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--brand-accent, #ff9800), var(--brand-accent-dark, #f57c00));
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.30);
+  }
+
+  // ── Card header ───────────────────────────────────────────────────────
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  &__icon {
+    font-size: 40px;
+    color: var(--brand-primary, #1565c0);
+
+    .coverage-card--selected & {
+      color: var(--brand-primary-dark, #0d47a1);
+    }
+  }
+
+  &__name {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary, #1a1a2e);
+  }
+
+  // ── Description ───────────────────────────────────────────────────────
+  &__description {
+    flex: 1;
+    margin: 0 0 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-secondary, #64748b);
+    text-align: center;
+  }
+
+  // ── Price ─────────────────────────────────────────────────────────────
+  &__price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 1.25rem;
+  }
+
+  &__amount {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--brand-primary, #1565c0);
+    letter-spacing: -0.5px;
+
+    .coverage-card--selected & {
+      color: var(--brand-primary-dark, #0d47a1);
+    }
+  }
+
+  &__period {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary, #64748b);
+  }
+
+  // ── Check indicator ───────────────────────────────────────────────────
+  &__check {
+    display: flex;
+    justify-content: center;
+
+    .material-icons {
+      font-size: 28px;
+      color: var(--border-light, #cbd5e1);
+      transition: color 0.2s ease;
+    }
+
+    .coverage-card--selected & .material-icons {
+      color: var(--brand-primary, #1565c0);
+    }
+  }
+}
+
+// ── Buttons ─────────────────────────────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.75rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease,
+              box-shadow 0.2s ease,
+              transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &__icon {
+    font-size: 20px;
+  }
+
+  // ── Primary ─────────────────────────────────────────────────────────
+  &--primary {
+    background: linear-gradient(135deg, var(--brand-primary, #1565c0), var(--brand-primary-dark, #0d47a1));
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(21, 101, 192, 0.30);
+
+    &:hover {
+      box-shadow: 0 6px 20px rgba(21, 101, 192, 0.40);
+      transform: translateY(-1px);
+    }
+  }
+
+  // ── Secondary ───────────────────────────────────────────────────────
+  &--secondary {
+    background: transparent;
+    color: var(--brand-primary, #1565c0);
+    border: 2px solid var(--brand-primary, #1565c0);
+
+    &:hover {
+      background: var(--brand-primary-surface, #e8f0fe);
+      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.12);
+    }
+  }
+}

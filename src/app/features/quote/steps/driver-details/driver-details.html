@@ -1,0 +1,128 @@
+<section class="step">
+  <!-- Header -->
+  <div class="step__header">
+    <mat-icon class="step__icon">person</mat-icon>
+    <h2 class="step__title">Driver Details</h2>
+    <p class="step__subtitle">Tell us about the primary driver</p>
+  </div>
+
+  <!-- Form -->
+  <form class="step__form" [formGroup]="form" (ngSubmit)="next()">
+
+    <!-- Full Name -->
+    <mat-form-field class="step__field" appearance="outline">
+      <mat-label>Full Name</mat-label>
+      <input
+        matInput
+        formControlName="fullName"
+        placeholder="e.g. Rahul Sharma"
+        (focus)="onFieldFocus('fullName')"
+      />
+      @if (form.get('fullName')?.hasError('required') && form.get('fullName')?.touched) {
+        <mat-error>Full name is required.</mat-error>
+      }
+      @if (form.get('fullName')?.hasError('pattern') && form.get('fullName')?.touched) {
+        <mat-error>Only letters and spaces are allowed.</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Age -->
+    <mat-form-field class="step__field" appearance="outline">
+      <mat-label>Age</mat-label>
+      <input
+        matInput
+        type="number"
+        formControlName="age"
+        placeholder="e.g. 30"
+        (focus)="onFieldFocus('age')"
+      />
+      @if (form.get('age')?.hasError('required') && form.get('age')?.touched) {
+        <mat-error>Age is required.</mat-error>
+      }
+      @if (form.get('age')?.hasError('min') && form.get('age')?.touched) {
+        <mat-error>Minimum age is 18.</mat-error>
+      }
+      @if (form.get('age')?.hasError('max') && form.get('age')?.touched) {
+        <mat-error>Maximum age is 80.</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Licence Number -->
+    <mat-form-field class="step__field" appearance="outline">
+      <mat-label>Driving Licence Number</mat-label>
+      <input
+        matInput
+        formControlName="licenceNumber"
+        placeholder="e.g. PB1320240012345"
+        style="text-transform: uppercase"
+        (focus)="onFieldFocus('licenceNumber')"
+      />
+      @if (form.get('licenceNumber')?.hasError('required') && form.get('licenceNumber')?.touched) {
+        <mat-error>Licence number is required.</mat-error>
+      }
+      @if (form.get('licenceNumber')?.hasError('invalidDL') && form.get('licenceNumber')?.touched) {
+        <mat-error>Invalid licence format. Expected: PB1320240012345.</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Driving Experience -->
+    <mat-form-field class="step__field" appearance="outline">
+      <mat-label>Driving Experience (years)</mat-label>
+      <input
+        matInput
+        type="number"
+        formControlName="drivingExperience"
+        placeholder="e.g. 5"
+        (focus)="onFieldFocus('drivingExperience')"
+      />
+      @if (form.get('drivingExperience')?.hasError('required') && form.get('drivingExperience')?.touched) {
+        <mat-error>Driving experience is required.</mat-error>
+      }
+      @if (form.get('drivingExperience')?.hasError('min') && form.get('drivingExperience')?.touched) {
+        <mat-error>Experience cannot be negative.</mat-error>
+      }
+      @if (form.get('drivingExperience')?.hasError('max') && form.get('drivingExperience')?.touched) {
+        <mat-error>Maximum experience is 60 years.</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Mobile -->
+    <mat-form-field class="step__field" appearance="outline">
+      <mat-label>Mobile Number</mat-label>
+      <input
+        matInput
+        formControlName="mobile"
+        placeholder="e.g. 9876543210"
+        maxlength="10"
+        (focus)="onFieldFocus('mobile')"
+      />
+      @if (form.get('mobile')?.hasError('required') && form.get('mobile')?.touched) {
+        <mat-error>Mobile number is required.</mat-error>
+      }
+      @if (form.get('mobile')?.hasError('invalidMobile') && form.get('mobile')?.touched) {
+        <mat-error>Enter a valid 10-digit Indian mobile number.</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Actions -->
+    <div class="step__actions">
+      <button
+        mat-stroked-button
+        class="btn btn--secondary"
+        type="button"
+        (click)="back()"
+      >
+        Back
+      </button>
+
+      <button
+        mat-flat-button
+        class="btn btn--primary"
+        color="primary"
+        type="submit"
+      >
+        Next: Coverage Plan
+      </button>
+    </div>
+  </form>
+</section>
